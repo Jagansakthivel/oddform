@@ -1,0 +1,209 @@
+/* ==========================================================================
+   Cinematic Optical Aurora & Footer Bloom (GPU-composited transforms & opacity)
+   ========================================================================== */
+
+.aurora-root {
+  --aurora-px: 0px;
+  --aurora-py: 0px;
+}
+
+.aurora-parallax-stage {
+  transform: translate3d(var(--aurora-px), var(--aurora-py), 0);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.aurora-layer {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+.aurora-ambient {
+  background:
+    radial-gradient(
+      ellipse 72% 62% at 50% 34%,
+      rgba(135, 0, 255, 0.78) 0%,
+      rgba(73, 48, 255, 0.58) 38%,
+      rgba(73, 48, 255, 0) 76%
+    ),
+    radial-gradient(
+      ellipse 52% 48% at 16% 24%,
+      rgba(73, 48, 255, 0.85) 0%,
+      rgba(135, 0, 255, 0.35) 48%,
+      rgba(9, 9, 11, 0) 78%
+    ),
+    radial-gradient(
+      ellipse 54% 48% at 86% 26%,
+      rgba(135, 0, 255, 0.82) 0%,
+      rgba(73, 48, 255, 0.4) 46%,
+      rgba(9, 9, 11, 0) 78%
+    );
+  filter: blur(36px);
+  animation: aurora-ambient-drift 17s ease-in-out infinite;
+}
+
+.aurora-bloom {
+  background:
+    radial-gradient(
+      ellipse 64% 34% at 38% 18%,
+      rgba(180, 79, 255, 0.9) 0%,
+      rgba(135, 0, 255, 0.55) 42%,
+      rgba(135, 0, 255, 0) 76%
+    ),
+    radial-gradient(
+      ellipse 50% 30% at 72% 20%,
+      rgba(255, 141, 237, 0.72) 0%,
+      rgba(180, 79, 255, 0.48) 44%,
+      rgba(135, 0, 255, 0) 76%
+    ),
+    radial-gradient(
+      ellipse 44% 36% at 52% 42%,
+      rgba(135, 0, 255, 0.62) 0%,
+      rgba(73, 48, 255, 0.32) 48%,
+      rgba(9, 9, 11, 0) 78%
+    );
+  filter: blur(24px);
+  animation: aurora-bloom-drift 14s ease-in-out infinite;
+}
+
+.aurora-waves {
+  background:
+    radial-gradient(
+      ellipse 34% 48% at 26% 24%,
+      rgba(180, 79, 255, 0.48) 0%,
+      rgba(135, 0, 255, 0.18) 48%,
+      rgba(73, 48, 255, 0) 76%
+    ),
+    radial-gradient(
+      ellipse 28% 52% at 64% 28%,
+      rgba(255, 141, 237, 0.42) 0%,
+      rgba(180, 79, 255, 0.16) 46%,
+      rgba(135, 0, 255, 0) 78%
+    ),
+    radial-gradient(
+      ellipse 24% 42% at 84% 20%,
+      rgba(199, 184, 255, 0.34) 0%,
+      rgba(73, 48, 255, 0) 74%
+    );
+  filter: blur(22px);
+  animation: aurora-waves-drift 19s ease-in-out infinite;
+}
+
+.aurora-core {
+  background:
+    radial-gradient(
+      ellipse 26% 11% at 17% 12%,
+      rgba(243, 201, 255, 0.96) 0%,
+      rgba(255, 141, 237, 0.86) 36%,
+      rgba(180, 79, 255, 0.38) 70%,
+      rgba(135, 0, 255, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 22% 5.5% at 44% 19.5%,
+      rgba(199, 184, 255, 0.78) 0%,
+      rgba(135, 0, 255, 0.64) 45%,
+      rgba(73, 48, 255, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 31% 12.5% at 70% 13.5%,
+      rgba(255, 240, 255, 0.98) 0%,
+      rgba(243, 201, 255, 0.94) 24%,
+      rgba(255, 141, 237, 0.82) 50%,
+      rgba(180, 79, 255, 0.35) 78%,
+      rgba(135, 0, 255, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 20% 8.5% at 91% 22%,
+      rgba(180, 79, 255, 0.8) 0%,
+      rgba(73, 48, 255, 0.44) 54%,
+      rgba(73, 48, 255, 0) 100%
+    );
+  filter: blur(13px);
+  animation: aurora-core-drift 15s ease-in-out infinite;
+}
+
+.aurora-root[data-paused="true"] .aurora-layer {
+  animation-play-state: paused;
+}
+
+.footer-bloom {
+  animation: footer-bloom-drift 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes footer-bloom-drift {
+  0%,
+  100% {
+    transform: translate3d(-2%, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(2%, -3%, 0) scale(1.06);
+    opacity: 0.72;
+  }
+}
+
+@keyframes aurora-ambient-drift {
+  0%,
+  100% {
+    transform: translate3d(-2%, 0%, 0) scale(1, 1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(2.5%, 2%, 0) scale(1.04, 0.97);
+    opacity: 1;
+  }
+}
+
+@keyframes aurora-bloom-drift {
+  0%,
+  100% {
+    transform: translate3d(2.5%, -1%, 0) scale(1.02, 0.98) skewX(-1.5deg);
+    opacity: 0.88;
+  }
+  50% {
+    transform: translate3d(-3.5%, 2%, 0) scale(0.98, 1.05) skewX(1.5deg);
+    opacity: 1;
+  }
+}
+
+@keyframes aurora-waves-drift {
+  0%,
+  100% {
+    transform: translate3d(-4%, 1%, 0) rotate(-2deg) scale(1.03, 0.97);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(4%, -1.5%, 0) rotate(2.5deg) scale(0.97, 1.05);
+    opacity: 0.98;
+  }
+}
+
+@keyframes aurora-core-drift {
+  0%,
+  100% {
+    transform: translate3d(-2.5%, 0.8%, 0) rotate(-1.2deg) scale(1, 0.96) skewX(-3deg);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(2.5%, -0.8%, 0) rotate(1.1deg) scale(1.03, 1.07) skewX(2.5deg);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .aurora-ambient {
+    filter: blur(26px);
+  }
+  .aurora-bloom {
+    filter: blur(18px);
+  }
+  .aurora-core {
+    filter: blur(9px);
+  }
+  .aurora-waves {
+    display: none;
+  }
+}
