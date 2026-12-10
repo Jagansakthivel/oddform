@@ -2,6 +2,9 @@
 
 Independent creative studio homepage built with **Next.js 15 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, and **Lucide React** for a Next.js frontend developer internship assignment.
 
+- **Live Website:** [https://oddform-design.vercel.app](https://oddform-design.vercel.app)
+- **Repository:** [https://github.com/Jagansakthivel/oddform](https://github.com/Jagansakthivel/oddform)
+
 > **Note:** **ODDFORM** is a fictional independent creative studio, and all four showcase projects (**OBJECT**, **PACE**, **AXIS**, **SYNTH**) are self-initiated design concepts created for this assignment.
 
 ---
